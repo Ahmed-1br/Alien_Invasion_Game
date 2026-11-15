@@ -9,6 +9,7 @@ from time import sleep
 from game_stats import GameStats
 from button import Button
 from scoreboard import Scoreboard
+from pathlib import Path 
 
 
 
@@ -18,6 +19,10 @@ class AlienInvasion:
     def __init__(self):
         """Initialize the game and create game resources."""
         pygame.init()
+        pygame.mixer.init()
+        laser_path = Path(__file__).resolve().parent / "sounds" / "laser.wav"
+        self.laser_sound = pygame.mixer.Sound(str(laser_path))
+        self.laser_sound.set_volume(0.35)
 
         self.settings = Settings()
         self.stats = GameStats(self)
@@ -26,6 +31,11 @@ class AlienInvasion:
             (self.settings.screen_width, self.settings.screen_height)
         )
         pygame.display.set_caption("Milky-way Protectors - Track 2")
+        background_path = Path(__file__).resolve().parent / "images" / "galaxy.png"
+        self.background = pygame.image.load(str(background_path)).convert()
+        self.background = pygame.transform.smoothscale(
+            self.background, self.screen.get_size()
+        )
         self.bg_color = (230, 230, 230)
         self.ship = Ship(self)
         self.bullets = Group()
@@ -79,6 +89,7 @@ class AlienInvasion:
         if len(self.bullets) < self.settings.bullets_allowed:  # Limit the number of bullets on screen
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
+            self.laser_sound.play()
           
 
     def _check_events(self):
@@ -194,7 +205,7 @@ class AlienInvasion:
 
     def _update_screen(self):
         """Draw the background, player ship, and active lasers."""
-        self.screen.fill(self.settings.bg_color)
+        self.screen.blit(self.background, (0, 0))
         self.ship.blitme()
 
         for bullet in self.bullets.sprites():
