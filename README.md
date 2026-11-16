@@ -1,5 +1,6 @@
-# Milky-way Protectors - Track 2
+# Milestone_1_Demo - Track 2
 
+Game name: Milky-way Protectors
 Author: Ahmed Ibrahim
 Milestone 1: Core player assets and theme
 Branch: track_2_assets
@@ -29,4 +30,4 @@ Run the game:
 python alien_invasion.py
 
 ## Milestone_1_Demo
-Video Link:
+Video Link: https://youtu.be/epJZLb5dQfM?si=SivSjkJJhkQD4LOW 
