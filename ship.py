@@ -1,3 +1,11 @@
+"""
+Program Name: Milky-way Protectors - Ship
+Author: Ahmed Ibrahim
+Purpose: Load and draw the custom ship and handle player movement.
+Starter Code: Excisting Alien invasion class tutorial project
+Date Updated: November 15, 2026
+"""
+
 import pygame
 from pathlib import Path
 class Ship:

@@ -1,4 +1,10 @@
-"""Create the custom laser sound for Milky-way Protectors."""
+"""
+Program Name: Milky-way Protectors - Sound
+Author: Ahmed Ibrahim
+Purpose: Create the custom laser sound for Milky-way Protectors.
+Starter Code: Excisting Alien invasion class tutorial project
+Date Updated: November 15, 2026
+"""
 
 from pathlib import Path
 import math

@@ -1,3 +1,11 @@
+"""
+Program Name: Milky-way Protectors - Track 2
+Author: Ahmed Ibrahim
+Purpose: Demostrate the cutom ship, galaxy background, purple laser, and firing sound for Milestone 1.
+Starter Code: Excisting Alien invasion class tutorial project
+Date Updated: November 15, 2026
+"""
+
 import sys
 import pygame
 from settings import Settings

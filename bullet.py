@@ -1,3 +1,11 @@
+"""
+Program Name: Milky-way Protectors - Laser
+Author: Ahmed Ibrahim
+Purpose: Create, update, and draw the purple laser.
+Starter Code: Excisting Alien invasion class tutorial project
+Date Updated: November 15, 2026
+"""
+
 import pygame
 from pygame.sprite import Sprite
 
