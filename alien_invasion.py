@@ -17,7 +17,7 @@ from time import sleep
 from game_stats import GameStats
 from button import Button
 from scoreboard import Scoreboard
-from pathlib import Path 
+from pathlib import Path
 
 
 
@@ -31,6 +31,9 @@ class AlienInvasion:
         laser_path = Path(__file__).resolve().parent / "sounds" / "laser.wav"
         self.laser_sound = pygame.mixer.Sound(str(laser_path))
         self.laser_sound.set_volume(0.35)
+        explosion_path = Path(__file__).resolve().parent / "sounds" / "explosion.wav"
+        self.explosion_sound = pygame.mixer.Sound(str(explosion_path))
+        self.explosion_sound.set_volume(0.45)
 
         self.settings = Settings()
         self.stats = GameStats(self)
@@ -48,19 +51,23 @@ class AlienInvasion:
         self.ship = Ship(self)
         self.bullets = Group()
         self.aliens = Group()
-        #self._create_fleet()
+        self._create_fleet()
         #self.play_button = Button(self, "Play")
         #self.sb = Scoreboard(self)
 
     def run_game(self):
-        """Run the Milestone 1 ship and laser demonstration."""
+        """Run the Milestone 2 fleet demonstration."""
+        clock = pygame.time.Clock()
+
         while True:
             self._check_events()
             self.ship.update()
             self._update_bullets()
-            #self._update_aliens()
-
+            self._check_fleet_edges()
+            self.aliens.update()
             self._update_screen()
+            clock.tick(60)
+
 
     def _update_bullets(self):
         """Move bullets, remove old bullets, and check collisions."""
@@ -70,27 +77,21 @@ class AlienInvasion:
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)
 
-        #self._check_bullet_alien_collisions()
+        self._check_bullet_alien_collisions()
 
     def _check_bullet_alien_collisions(self):
-        """Remove bullets and aliens that collide."""
-        collisions = pygame.sprite.groupcollide(
+        """Remove lasers and enemies when they collide."""
+        hits = pygame.sprite.groupcollide(
             self.bullets, self.aliens, True, True
         )
-        if collisions:
-            for aliens_hit in collisions.values():
-                self.stats.score += self.settings.alien_points * len(aliens_hit)
-            self.sb.prep_score()
-            if self.stats.score > self.stats.high_score:
-                self.stats.high_score = self.stats.score
-                self.sb.prep_high_score()
+        if hits:
+            self.explosion_sound.play()
+
         if not self.aliens:
             self.bullets.empty()
-            self.settings.increase_speed()
             self._create_fleet()
-            self.stats.level += 1
-            self.sb.prep_level()
-            
+
+
 
     def _fire_bullet(self):
         """Create a new bullet and add it to the bullets group."""
@@ -98,7 +99,7 @@ class AlienInvasion:
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
             self.laser_sound.play()
-          
+
 
     def _check_events(self):
         """Respond to keypresses and mouse events."""
@@ -154,7 +155,7 @@ class AlienInvasion:
         if self.stats.ships_left > 0:
             self.stats.ships_left -= 1
             self.sb.prep_ships()
-            
+
 
             self.aliens.empty()
             self.bullets.empty()
@@ -188,20 +189,18 @@ class AlienInvasion:
         self.settings.fleet_direction *= -1
 
     def _create_fleet(self):
-        """Create a fleet of aliens."""
-        alien = Alien(self)
-        alien_width, alien_height = alien.rect.size
+        """Create a V-shaped fleet with it point toward the player."""
+        alien_width = Alien(self).rect.width
+        center_x = (self.screen.get_width() - alien_width) // 2
 
-        current_x = alien.rect.width
-        current_y = alien.rect.height
+        self._create_alien(center_x, 215)
 
-        while current_y < self.settings.screen_height - 3 * alien_height:
-            while current_x < self.settings.screen_width - 2 * alien_width:
-                self._create_alien(current_x, current_y)
-                current_x += 2 * alien_width
+        for step in range(1, 4):
+            offset = step * (alien_width + 30)
+            y_position = 215 - step * 45
+            self._create_alien(center_x - offset, y_position)
+            self._create_alien(center_x + offset, y_position)
 
-            current_x = alien.rect.width
-            current_y += 2 * alien_height
 
     def _create_alien(self, x_position, y_position):
         """Create an alien and add it to the fleet."""
@@ -219,9 +218,9 @@ class AlienInvasion:
         for bullet in self.bullets.sprites():
             bullet.draw_bullet()
 
-        #self.aliens.draw(self.screen)
+        self.aliens.draw(self.screen)
         #self.sb.show_score()
-        
+
 
         #if not self.game_active:
             #self.play_button.draw_button()
