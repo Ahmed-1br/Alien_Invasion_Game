@@ -31,3 +31,6 @@ python alien_invasion.py
 
 ## Milestone_1_Demo
 Video Link: https://youtu.be/epJZLb5dQfM?si=SivSjkJJhkQD4LOW 
+
+## Milestone_2_Demo
+Video Link: https://youtu.be/Qiyx8AF4u8o

@@ -1,3 +1,10 @@
+"""
+Program Name: Milky-Way Protectors - Track 2
+Author: Ahmed Ibrahim
+Purpose: Initialize and reset game's ship count, score, and level.
+Date Updated: December 13, 2026
+"""
+
 class GameStats:
     """Track statistics for Alien Invasion."""
 
