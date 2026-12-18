@@ -37,7 +37,7 @@ class AlienInvasion:
 
         self.settings = Settings()
         self.stats = GameStats(self)
-        self.game_active = True
+        self.game_active = False
         self.screen = pygame.display.set_mode(
             (self.settings.screen_width, self.settings.screen_height)
         )
@@ -52,19 +52,21 @@ class AlienInvasion:
         self.bullets = Group()
         self.aliens = Group()
         self._create_fleet()
-        #self.play_button = Button(self, "Play")
-        #self.sb = Scoreboard(self)
+        self.play_button = Button(self, "Play")
+        self.sb = Scoreboard(self)
 
     def run_game(self):
-        """Run the Milestone 2 fleet demonstration."""
+        """Run the main game loop."""
         clock = pygame.time.Clock()
 
         while True:
             self._check_events()
-            self.ship.update()
-            self._update_bullets()
-            self._check_fleet_edges()
-            self.aliens.update()
+
+            if self.game_active:
+                self.ship.update()
+                self._update_bullets()
+                self._update_aliens()
+                
             self._update_screen()
             clock.tick(60)
 
@@ -87,8 +89,19 @@ class AlienInvasion:
         if hits:
             self.explosion_sound.play()
 
+            for aliens in hits.values():
+                self.stats.score += 50 * len(aliens)
+
+            self.sb.prep_score()
+
+            if self.stats.score > self.stats.high_score:
+                self.stats.high_score = self.stats.score
+                self.sb.prep_high_score()
+
         if not self.aliens:
             self.bullets.empty()
+            self.stats.level += 1
+            self.sb.prep_level()
             self._create_fleet()
 
 
@@ -106,8 +119,8 @@ class AlienInvasion:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
-            #elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                #self._check_play_button(event.pos)
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                self._check_play_button(event.pos)
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_RIGHT:
                     self.ship.moving_right = True
@@ -152,20 +165,24 @@ class AlienInvasion:
 
     def _ship_hit(self):
         """Respond to the ship being hit by an alien."""
+        
+        self.stats.ships_left -= 1
+        self.sb.prep_ships()
+
+
+        self.aliens.empty()
+        self.bullets.empty()
+
+        self.ship.moving_right = False
+        self.ship.moving_left = False
+
         if self.stats.ships_left > 0:
-            self.stats.ships_left -= 1
-            self.sb.prep_ships()
-
-
-            self.aliens.empty()
-            self.bullets.empty()
-
             self._create_fleet()
             self.ship.center_ship()
-
             sleep(0.5)
         else:
             self.game_active = False
+            pygame.mouse.set_visible(True)
 
     def _check_aliens_bottom(self):
         """Check whether any aliens have reached the screen bottom."""
@@ -219,11 +236,11 @@ class AlienInvasion:
             bullet.draw_bullet()
 
         self.aliens.draw(self.screen)
-        #self.sb.show_score()
+        self.sb.show_score()
 
 
-        #if not self.game_active:
-            #self.play_button.draw_button()
+        if not self.game_active:
+            self.play_button.draw_button()
 
         pygame.display.flip()
 

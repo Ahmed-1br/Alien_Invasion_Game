@@ -18,7 +18,7 @@ class Scoreboard:
     def prep_score(self):
         """Turn the current score into an image."""
         self.score_image = self.font.render(
-            str(self.stats.score), True, (30, 30, 30), self.settings.bg_color
+            f"Score: {self.stats.score}", True, (255, 255, 255)
         )
         self.score_rect = self.score_image.get_rect()
         self.score_rect.right = self.screen_rect.right - 20
@@ -29,8 +29,7 @@ class Scoreboard:
         self.high_score_image = self.font.render(
             f"High: {self.stats.high_score}",
             True,
-            (30, 30, 30),
-            self.settings.bg_color
+            (255, 255, 255)
         )
         self.high_score_rect = self.high_score_image.get_rect()
         self.high_score_rect.centerx = self.screen_rect.centerx
@@ -41,8 +40,7 @@ class Scoreboard:
         self.level_image = self.font.render(
             f"Level: {self.stats.level}",
             True,
-            (30, 30, 30),
-            self.settings.bg_color
+            (255, 255, 255)
         )
         self.level_rect = self.level_image.get_rect()
         self.level_rect.right = self.score_rect.right
@@ -53,8 +51,7 @@ class Scoreboard:
         self.ships_image = self.font.render(
             f"Ships: {self.stats.ships_left}",
             True,
-            (30, 30, 30),
-            self.settings.bg_color,
+            (255, 255, 255)
         )
         self.ships_rect = self.ships_image.get_rect()
         self.ships_rect.topleft = (20, 20)
