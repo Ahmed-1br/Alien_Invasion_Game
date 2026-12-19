@@ -1,3 +1,11 @@
+"""
+Program Name: Milky-way Protectors - Laser
+Author: Ahmed Ibrahim
+Purpose: Create, update, and draw the purple laser.
+Starter Code: Excisting Alien invasion class tutorial project
+Date Updated: November 15, 2026
+"""
+
 import pygame
 from pygame.sprite import Sprite
 
@@ -28,5 +36,13 @@ class Bullet(Sprite):
         self.rect.y = self.y
 
     def draw_bullet(self):
-        """Draw the bullet to the screen."""
-        pygame.draw.rect(self.screen, self.color, self.rect)
+        """Draw a purple laser with a bright inner beam."""
+        pygame.draw.rect(
+            self.screen, (170, 40, 255), self.rect,
+            border_radius=3
+        )
+        core = self.rect.inflate(-4, -4)
+        pygame.draw.rect(
+            self.screen, (245, 210, 255), core,
+            border_radius=2
+        )

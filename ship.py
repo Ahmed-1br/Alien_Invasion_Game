@@ -1,5 +1,13 @@
-import pygame
+"""
+Program Name: Milky-way Protectors - Ship
+Author: Ahmed Ibrahim
+Purpose: Load and draw the custom ship and handle player movement.
+Starter Code: Excisting Alien invasion class tutorial project
+Date Updated: November 15, 2026
+"""
 
+import pygame
+from pathlib import Path
 class Ship:
     """A class to manage the ship."""
 
@@ -10,7 +18,9 @@ class Ship:
         self.screen_rect = ai_game.screen.get_rect()
 
         # Load the ship image and get its rect.
-        self.image = pygame.image.load('images/ship.png')
+        ship_path = Path(__file__).resolve().parent / "images" / "protector.png"
+        self.image = pygame.image.load(str(ship_path)).convert_alpha()
+        self.image = pygame.transform.smoothscale(self.image, (80, 80))
         self.rect = self.image.get_rect()
 
         # Start each new ship at the bottom center of the screen.
@@ -33,3 +43,8 @@ class Ship:
     def blitme(self):
         """Draw the ship at its current location."""
         self.screen.blit(self.image, self.rect)
+
+    def center_ship(self):
+        """Center the ship on the screen."""
+        self.rect.midbottom = self.screen_rect.midbottom
+        self.x = float(self.rect.x)
