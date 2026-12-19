@@ -35,6 +35,18 @@ class AlienInvasion:
         self.explosion_sound = pygame.mixer.Sound(str(explosion_path))
         self.explosion_sound.set_volume(0.45)
 
+        #Load additional game sounds
+        sound_dir = Path(__file__).resolve().parent / "sounds"
+        play_button_path = sound_dir / "play_button.wav"
+        self.play_button_sound = pygame.mixer.Sound(str(play_button_path))
+        self.play_button_sound.set_volume(0.50)
+        background_music_path = sound_dir / "background_music.wav"
+        self.background_music = pygame.mixer.Sound(str(background_music_path))
+        self.background_music.set_volume(0.25)
+        game_over_path = sound_dir / "game_over.wav"
+        self.game_over_sound = pygame.mixer.Sound(str(game_over_path))
+        self.game_over_sound.set_volume(0.50)
+
         self.settings = Settings()
         self.stats = GameStats(self)
         self.game_active = False
@@ -152,6 +164,10 @@ class AlienInvasion:
             self.ship.moving_left = False
             self.ship.moving_right = False
             self.game_active = True
+            self.game_over_sound.stop()
+            self.play_button_sound.play()
+            self.background_music.stop()
+            self.background_music.play(-1)
 
     def _update_aliens(self):
         """Move aliens and check for collisions with the ship."""
@@ -183,6 +199,8 @@ class AlienInvasion:
         else:
             self.game_active = False
             pygame.mouse.set_visible(True)
+            self.background_music.stop()
+            self.game_over_sound.play()
 
     def _check_aliens_bottom(self):
         """Check whether any aliens have reached the screen bottom."""

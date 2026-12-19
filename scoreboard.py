@@ -8,7 +8,7 @@ class Scoreboard:
         self.screen_rect = self.screen.get_rect()
         self.settings = ai_game.settings
         self.stats = ai_game.stats
-        self.font = pygame.font.SysFont(None, 48)
+        self.font = pygame.font.SysFont("arial", 32, bold=True)
         self.prep_score()
         self.prep_high_score()
         self.prep_level()
@@ -18,7 +18,7 @@ class Scoreboard:
     def prep_score(self):
         """Turn the current score into an image."""
         self.score_image = self.font.render(
-            f"Score: {self.stats.score}", True, (255, 255, 255)
+            f"Score: {self.stats.score}", True, (220, 180, 255)
         )
         self.score_rect = self.score_image.get_rect()
         self.score_rect.right = self.screen_rect.right - 20
@@ -29,7 +29,7 @@ class Scoreboard:
         self.high_score_image = self.font.render(
             f"High: {self.stats.high_score}",
             True,
-            (255, 255, 255)
+            (255, 215, 0)
         )
         self.high_score_rect = self.high_score_image.get_rect()
         self.high_score_rect.centerx = self.screen_rect.centerx
@@ -40,7 +40,7 @@ class Scoreboard:
         self.level_image = self.font.render(
             f"Level: {self.stats.level}",
             True,
-            (255, 255, 255)
+            (100, 220, 255)
         )
         self.level_rect = self.level_image.get_rect()
         self.level_rect.right = self.score_rect.right
@@ -51,7 +51,7 @@ class Scoreboard:
         self.ships_image = self.font.render(
             f"Ships: {self.stats.ships_left}",
             True,
-            (255, 255, 255)
+            (100, 255, 150)
         )
         self.ships_rect = self.ships_image.get_rect()
         self.ships_rect.topleft = (20, 20)

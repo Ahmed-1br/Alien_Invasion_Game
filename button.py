@@ -8,10 +8,10 @@ class Button:
         self.screen = ai_game.screen
         self.screen_rect = self.screen.get_rect()
 
-        self.width, self.height = 200, 50
-        self.button_color = (0, 135, 0)
+        self.width, self.height = 260, 65
+        self.button_color = (85, 25, 150)
         self.text_color = (255, 255, 255)
-        self.font = pygame.font.SysFont(None, 48)
+        self.font = pygame.font.SysFont("arial", 40, bold=True)
 
         self.rect = pygame.Rect(0, 0, self.width, self.height)
         self.rect.center = self.screen_rect.center
@@ -28,5 +28,6 @@ class Button:
 
     def draw_button(self):
         """Draw the button and message."""
-        self.screen.fill(self.button_color, self.rect)
+        pygame.draw.rect(self.screen, self.button_color, self.rect, border_radius=15)
+        pygame.draw.rect(self.screen, (190, 100, 255), self.rect, width=3, border_radius=15)
         self.screen.blit(self.msg_image, self.msg_image_rect)
